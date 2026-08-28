@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Média e Conceito </title>
+</head>
+
+<body>
+    <h2>Cálculo de Média e Conceito</h2>
+    <form method="post" action="/media">
+
+        <label for="nota1">Primeira nota parcial</label><br>
+        <input type="text" name="nota1" id="nota1" value="<%= valores.nota1 %>"><br>
+
+        <label for="nota2">Segunda nota parcial</label><br>
+        <input type="text" name="nota2" id="nota2" value="<%= valores.nota2 %>"><br>
+
+        <input type="submit" value="Calcular Média">
+    </form>
+
+    <%
+     if(retorno){
+        %>
+        <h3>Resultado</h3>
+        <span>Nota 1: <%= retorno.nota1 %></span><br>
+        <span>Nota 2: <%= retorno.nota2 %></span><br>
+        <span>Média de aproveitamento: <%= retorno.media %></span><br>
+        <span>Conceito: <%= retorno.conceito %></span><br>
+    <% }else{
+        %>
+        <h3>Informe as duas notas parciais</h3>
+    <% }  %>
+</body>
+
+</html>

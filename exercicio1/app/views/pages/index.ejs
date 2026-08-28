@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Classificação de Nadador </title>
+</head>
+
+<body>
+    <h2>Classificação de Nadador por Idade</h2>
+    <form method="post" action="/classificar">
+
+        <label for="idade">Idade do Nadador</label><br>
+        <input type="text" name="idade" id="idade" value="<%= valores.idade %>"><br>
+
+        <input type="submit" value="Classificar">
+    </form>
+
+    <%
+     if(retorno){
+        %>
+        <h3>Resultado</h3>
+        <span>Idade: <%= retorno.idade %> anos</span><br>
+        <span>Categoria: <%= retorno.categoria %></span><br>
+    <% }else{
+        %>
+        <h3>Informe a idade do nadador</h3>
+    <% }  %>
+</body>
+
+</html>
